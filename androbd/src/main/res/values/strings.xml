@@ -349,6 +349,8 @@ period of time while the ECU recalibrates itself.
     <string name="language_french" translatable="false">Français</string>
     <string name="language_spanish" translatable="false">Español</string>
     <string name="restart_required">Restart required to apply language change</string>
+    <string name="select_all">Select All</string>
+    <string name="search_hint">Search…</string>
 
     <string-array name="language_options" translatable="false">
         <item>@string/language_system_default</item>
@@ -361,6 +363,7 @@ period of time while the ECU recalibrates itself.
         <item>@string/language_german</item>
         <item>@string/language_french</item>
         <item>@string/language_spanish</item>
+        <item>简体中文</item>
     </string-array>
 
     <string-array name="language_values" translatable="false">
@@ -374,5 +377,6 @@ period of time while the ECU recalibrates itself.
         <item>de</item>
         <item>fr</item>
         <item>es</item>
+        <item>zh-rCN</item>
     </string-array>
 </resources>

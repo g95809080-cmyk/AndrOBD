@@ -66,6 +66,16 @@ public class EcuConversions extends HashMap<String, Conversion[]>
 
 	/** code list conversion */
 	public static EcuCodeList codeList = null;
+	/** all loaded code list instances (for locale refresh) */
+	private static final java.util.List<EcuCodeList> codeLists = new java.util.ArrayList<>();
+
+	public static void reloadAllCodeLists()
+	{
+		for (EcuCodeList list : codeLists)
+		{
+			list.reloadBundle();
+		}
+	}
 	/**
 	 * Create conversion list from default resource file (tab delimited csv)
 	 * (prot/res/conversion.csv)
@@ -150,12 +160,14 @@ public class EcuConversions extends HashMap<String, Conversion[]>
 				{
 					// create ECU code list based on ResourceBundle
 					codeList = new EcuCodeList( String.valueOf(params[FLD_PARAMETERS]));
+					codeLists.add(codeList);
 					newCnv = codeList;
 				}
 				else if (params[FLD_TYPE].equals(CNV_TYPE_PCODELIST))
 				{
 					// create OBD code list based on ResourceBundle
 					codeList = new ObdCodeList( String.valueOf(params[FLD_PARAMETERS]));
+					codeLists.add(codeList);
 					newCnv = codeList;
 				}
 				else if (params[FLD_TYPE].equals(CNV_TYPE_VAG))

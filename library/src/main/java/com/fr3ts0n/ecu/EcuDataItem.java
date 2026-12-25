@@ -137,6 +137,17 @@ public class EcuDataItem
 		updateLimits(minValue, maxValue);
 	}
 
+	public String getMnemonic()
+	{
+		return mnemonic;
+	}
+
+	public void setLabel(String newLabel)
+	{
+		label = newLabel;
+		pv.put(EcuDataPv.FID_DESCRIPT, newLabel);
+	}
+
 	/**
 	 * Update MIN/MAX limit values
 	 *

@@ -758,6 +758,12 @@ public class MainActivity extends PluginManager
     {
         // Apply locale on resume (in case it was changed in settings)
         SettingsActivity.applyLocale(this);
+        // Refresh displayed labels so an in-app language change is visible immediately.
+        invalidateOptionsMenu();
+        if (getListView() != null)
+        {
+            getListView().invalidateViews();
+        }
 
         // set up data display update timer
         updateTimer = new Timer();

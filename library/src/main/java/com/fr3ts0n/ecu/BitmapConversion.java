@@ -34,6 +34,7 @@ public class BitmapConversion extends NumericConversion
 	private static final long serialVersionUID = -8498739122873083420L;
 	/* the HashMap Data */
 	private final TreeMap<Long,String> hashData = new TreeMap<Long,String>();
+	private final TreeMap<Long,String> rawData = new TreeMap<Long,String>();
 
 	/**
 	 * create a new hash converter which is initialized with values from map data
@@ -45,6 +46,11 @@ public class BitmapConversion extends NumericConversion
 	public BitmapConversion(Map data)
 	{
 		hashData.putAll(data);
+		for (Object k : data.keySet())
+		{
+			Object v = data.get(k);
+			rawData.put(Long.valueOf(k.toString()), v != null ? v.toString() : null);
+		}
 	}
 
 	/**
@@ -82,16 +88,17 @@ public class BitmapConversion extends NumericConversion
 				key = (long) (1 << Long.valueOf(words[0]));
 				value = words[1];
 				
-				// attempt to translate ...
-				String xlatKey = value;
-				xlatKey = xlatKey.replaceAll("[ -]", "_").toLowerCase();
-				value = Messages.getString(xlatKey, value);
-				// debug log translated message
-				log.finer(String.format("%s=%s", xlatKey, value));
-				
-				// ... and enter into hash map
-				hashData.put(key, value);
+				rawData.put(key, value);
+				hashData.put(key, HashConversion.localize(value));
 			}
+		}
+	}
+
+	private void refreshLocalizedData()
+	{
+		for (Map.Entry<Long, String> entry : rawData.entrySet())
+		{
+			hashData.put(entry.getKey(), HashConversion.localize(entry.getValue()));
 		}
 	}
 
@@ -108,6 +115,7 @@ public class BitmapConversion extends NumericConversion
 	@Override
 	public String physToPhysFmtString(Number physVal, String format)
 	{
+		if (!rawData.isEmpty()) refreshLocalizedData();
 		StringBuilder result = null;
 		long val = physVal.longValue();
 

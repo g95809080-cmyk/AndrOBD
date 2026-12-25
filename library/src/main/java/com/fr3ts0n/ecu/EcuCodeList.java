@@ -35,7 +35,8 @@ public class EcuCodeList
 	implements Conversion
 {
 	private static final long serialVersionUID = 219865459629423028L;
-	private final transient ResourceBundle codes;
+	private transient ResourceBundle codes;
+	private String resourceBundleName;
 	private transient int radix = 10;
 
 	/**
@@ -53,7 +54,16 @@ public class EcuCodeList
 	 */
 	public EcuCodeList(String resourceBundleName)
 	{
+		this.resourceBundleName = resourceBundleName;
 		codes = UTF8Bundle.getBundle(resourceBundleName);
+	}
+
+	public void reloadBundle()
+	{
+		if (resourceBundleName != null)
+		{
+			codes = UTF8Bundle.getBundle(resourceBundleName);
+		}
 	}
 
 	/**

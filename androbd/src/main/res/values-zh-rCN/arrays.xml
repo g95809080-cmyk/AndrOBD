@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="logging_options_display">
+        <item>OFF — 不记录日志</item>
+        <item>SEVERE — 仅记录严重错误</item>
+        <item>WARNING — 错误与警告</item>
+        <item>INFO — 常规诊断信息</item>
+        <item>CONFIG — 配置信息</item>
+        <item>FINE — 详细调试信息（可能影响性能）</item>
+        <item>FINER — 更详细的调试信息</item>
+        <item>FINEST — 最详细调试信息（可能影响性能）</item>
+        <item>ALL — 记录所有信息</item>
+    </string-array>
+    <string-array name="theme_mode_entries">
+        <item>跟随系统</item>
+        <item>浅色模式</item>
+        <item>深色模式</item>
+    </string-array>
+</resources>

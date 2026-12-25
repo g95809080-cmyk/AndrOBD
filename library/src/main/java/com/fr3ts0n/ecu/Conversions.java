@@ -72,7 +72,12 @@ public class Conversions
 	public static final int CNV_ID_OBD_CODELIST = 26;
 	public static final int CNV_ID_MAX = 27;// This needs to be last entry
 
-	private static final ObdCodeList obdCodeList = new ObdCodeList();
+	private static ObdCodeList obdCodeList = new ObdCodeList();
+
+	public static void reloadObdCodeList()
+	{
+		obdCodeList.reloadBundle();
+	}
 
 	private static final HashConversion cnvObdType = new HashConversion(new String[]{
 		"1=OBD II",

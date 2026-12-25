@@ -36,6 +36,7 @@ public class HashConversion extends NumericConversion
 	private static final long serialVersionUID = -1077047688974749271L;
 	/* the HashMap Data */
 	private final HashMap<Long, String> hashData = new HashMap<Long, String>();
+	private final HashMap<Long, String> rawData = new HashMap<Long, String>();
 
 	/**
 	 * create a new hash converter which is initialized with values from map data
@@ -46,6 +47,11 @@ public class HashConversion extends NumericConversion
 	public HashConversion(Map data)
 	{
 		hashData.putAll(data);
+		for (Object k : data.keySet())
+		{
+			Object v = data.get(k);
+			rawData.put(Long.valueOf(k.toString()), v != null ? v.toString() : null);
+		}
 	}
 
 	/**
@@ -83,16 +89,24 @@ public class HashConversion extends NumericConversion
 				key = Long.valueOf(words[0]);
 				value = words[1];
 
-				// attempt to translate ...
-				String xlatKey = value;
-				xlatKey = xlatKey.replaceAll("[ -]", "_").toLowerCase();
-				value = Messages.getString(xlatKey, value);
-				// debug log translated message
-				log.finer(String.format("%s=%s", xlatKey, value));
-
-				// ... and enter into hash map
-				hashData.put(key, value);
+				rawData.put(key, value);
+				hashData.put(key, localize(value));
 			}
+		}
+	}
+
+	static String localize(String value)
+	{
+		if (value == null) return null;
+		String xlatKey = value.replaceAll("[ -]", "_").toLowerCase(java.util.Locale.ROOT);
+		return Messages.getString(xlatKey, value);
+	}
+
+	private void refreshLocalizedData()
+	{
+		for (Map.Entry<Long, String> entry : rawData.entrySet())
+		{
+			hashData.put(entry.getKey(), localize(entry.getValue()));
 		}
 	}
 
@@ -109,10 +123,13 @@ public class HashConversion extends NumericConversion
 	@Override
 	public String physToPhysFmtString(Number physVal, String format)
 	{
+		if (!rawData.isEmpty()) refreshLocalizedData();
 		String result = hashData.get(physVal.longValue());
 		// if we haven't found a string representation, return numeric value
 		if (result == null)
-			result = "Unknown state: "+super.physToPhysFmtString(physVal, format);
+			result = String.format(
+				Messages.getString("hash_unknown_state", "Unknown state: %s"),
+				super.physToPhysFmtString(physVal, format));
 
 		return (result);
 	}

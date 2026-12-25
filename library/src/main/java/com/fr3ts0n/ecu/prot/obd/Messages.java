@@ -25,6 +25,11 @@ public class Messages
         RESOURCE_BUNDLE = UTF8Bundle.getBundle(bundleName);
 	}
 
+	static
+	{
+		RESOURCE_BUNDLE = UTF8Bundle.getBundle(BUNDLE_NAME);
+	}
+
 	public static String getString(String key, String defaultString)
 	{
 		try

@@ -241,6 +241,20 @@ public class EcuDataItems extends HashMap<Integer, HashMap<Integer, Vector<EcuDa
 	}
 
 	/**
+	 * Re-resolve localized labels of all built-in data items after a Locale change.
+	 */
+	public static void refreshLabels()
+	{
+		for (EcuDataItem item : byMnemonic.values())
+		{
+			if (item.getMnemonic() != null)
+			{
+				item.setLabel(com.fr3ts0n.ecu.prot.obd.Messages.getString(item.getMnemonic(), item.label));
+			}
+		}
+	}
+
+	/**
 	 * Notify about a change of conversion factors
 	 *
 	 * - Updates MIN/MAX range of all items using specified conversion

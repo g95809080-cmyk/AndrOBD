@@ -38,6 +38,7 @@ import java.beans.PropertyChangeEvent;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Stack;
 import java.util.Vector;
 
@@ -162,7 +163,8 @@ public class ObdProt extends ProtoHeader
         /** return String representative */
         public String toString(int service)
         {
-            return String.format("(NRC:0x%02X) %s", code, String.format(description, service));
+            String localized = Messages.getString("nrc_" + name().toLowerCase(Locale.ROOT), description);
+            return String.format("(NRC:0x%02X) %s", code, String.format(localized, service));
         }
     }
 

@@ -88,7 +88,10 @@ public class SettingsActivity extends AppCompatActivity
 		if ("system".equals(language)) {
 			locale = Resources.getSystem().getConfiguration().locale;
 		} else {
-			locale = new Locale(language);
+			// Support Android-style qualifiers such as "zh-rCN" as well as BCP-47 tags.
+			String normalized = language.replace("-r", "-").replace('-', '_');
+			String[] parts = normalized.split("_");
+			locale = (parts.length > 1) ? new Locale(parts[0], parts[1]) : new Locale(parts[0]);
 		}
 		Locale.setDefault(locale);
 
@@ -100,6 +103,12 @@ public class SettingsActivity extends AppCompatActivity
 			activity.createConfigurationContext(config);
 		}
 		resources.updateConfiguration(config, resources.getDisplayMetrics());
+
+		// Reload core-library localized strings so data item / DTC / status labels follow the new locale.
+		com.fr3ts0n.ecu.prot.obd.Messages.init("com.fr3ts0n.ecu.prot.obd.res.messages");
+		com.fr3ts0n.ecu.EcuDataItems.refreshLabels();
+		com.fr3ts0n.ecu.Conversions.reloadObdCodeList();
+		com.fr3ts0n.ecu.EcuConversions.reloadAllCodeLists();
 	}
 
 	@Override
@@ -633,6 +642,10 @@ public class SettingsActivity extends AppCompatActivity
 			{
 				// Apply new language immediately
 				SettingsActivity.applyLocale(requireActivity());
+				if (getActivity() != null)
+				{
+					getActivity().recreate();
+				}
 
 				// Show restart message
 				Toast.makeText(requireContext(),
